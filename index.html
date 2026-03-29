@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News Aggregator</title>
+</head>
+<body>
+
+<h1>📰 Latest News</h1>
+
+<form method="POST" action="/search">
+    <input type="text" name="query" placeholder="Search news...">
+    <button type="submit">Search</button>
+</form>
+
+<a href="/category/technology">Technology</a>
+<a href="/category/sports">Sports</a>
+<a href="/category/business">Business</a>
+
+<hr>
+
+{% for article in articles %}
+    <div>
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.description }}</p>
+        <a href="{{ article.url }}" target="_blank">Read more</a>
+    </div>
+    <hr>
+{% endfor %}
+
+</body>
+</html>
